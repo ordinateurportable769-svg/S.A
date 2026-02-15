@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>By HyūgoSan</title>
+      <link rel="icon" type="image/png" href="saint-valentin_003.jpg">
+      <link rel="icon" type="image/png" href="saint-valentin_003.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--pink1:#ff6fa6;--pink2:#ffb6d2;--deep:#c2185b}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--deep);background:linear-gradient(180deg, #fff6fb 0%, #ffeef6 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));border-radius:20px;max-width:760px;width:100%;padding:28px;box-shadow:0 20px 50px rgba(194,24,91,0.12);text-align:center}
+    .logo{font-family:Pacifico,cursive;color:var(--pink1);font-size:2.4rem;margin-bottom:6px}
+    .subtitle{color:#9a1150;font-size:1rem;margin-bottom:12px}
+    .message{font-size:1.05rem;line-height:1.6;color:#8a1744;margin:18px 0}
+    .small{font-size:0.9rem;color:#b23a6b}
+    .back{display:inline-block;margin-top:18px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,var(--pink1),var(--pink2));color:white;text-decoration:none;font-weight:600;box-shadow:0 10px 30px rgba(255,111,166,0.18)}
+    .credit-note{margin-top:12px;font-size:0.85rem;color:#b44}
+    @media (max-width:480px){.logo{font-size:1.8rem}.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="logo">By HyūgoSan ✨</div>
+    <div class="subtitle">Un petit message tout doux</div>
+    <div class="message">Merci d'avoir visité ce petit site rose et adorable — j'espère qu'il a fait sourire la personne à qui tu l'as montré 💕</div>
+    <div class="small">Créé avec amour le 05 Février 2026</div>
+    <a class="back" href="index.html">Retour à la question</a>
+    
+    <!-- Bouton secret pour la personne élue -->
+    <div id="secretButtonContainer" style="display: none; margin-top: 20px;">
+      <p style="color: #c2185b; font-size: 0.95rem; margin-bottom: 10px;">✨ Une surprise t'attend... ✨</p>
+      <a id="secretButton" class="back" href="special.html" style="background: linear-gradient(135deg, #ff1493, #ff69b4); animation: pulse-glow 2s infinite;">🎁 Découvrir ton cadeau 🎁</a>
+    </div>
+    
+    <style>
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4); transform: scale(1); }
+        50% { box-shadow: 0 15px 40px rgba(255, 20, 147, 0.6); transform: scale(1.05); }
+      }
+    </style>
+    
+    <script>
+      // Vérifie si c'est la personne élue et affiche le bouton secret
+      document.addEventListener('DOMContentLoaded', () => {
+        const isElue = localStorage.getItem('valentineElue') === 'true';
+        if (isElue) {
+          document.getElementById('secretButtonContainer').style.display = 'block';
+        }
+      });
+    </script>
+    
+    <div class="credit-note">Ask Full_Service</div>
+  </div>
+</body>
+</html> 

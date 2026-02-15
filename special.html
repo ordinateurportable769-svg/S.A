@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pour Toi 💎✨</title>
+  <link rel="icon" type="image/png" href="saint-valentin_003.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink1: #ff1493;
+      --pink2: #ff69b4;
+      --deep: #c2185b;
+      --gold: #ffd700;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--deep);
+      background-image: url('thyphene.jpeg');
+      background-size: 60%;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 240, 245, 0.85) 0%, rgba(255, 228, 236, 0.85) 50%, rgba(255, 240, 245, 0.85) 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    /* Cœurs flottants en arrière-plan */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    
+    .float-heart {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.3;
+      animation: float-up 8s infinite ease-in;
+    }
+    
+    @keyframes float-up {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,245,250,0.98));
+      border-radius: 30px;
+      max-width: 700px;
+      width: 100%;
+      padding: 50px 35px;
+      box-shadow: 0 25px 80px rgba(194,24,91,0.2),
+                  0 0 60px rgba(255,20,147,0.1);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: fade-in-up 1s ease-out;
+    }
+    
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .crown {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .title {
+      font-family: 'Pacifico', cursive;
+      color: var(--pink1);
+      font-size: 2.8rem;
+      margin: 0 0 20px 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .subtitle {
+      color: var(--deep);
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      padding: 15px 25px;
+      background: linear-gradient(135deg, rgba(255,20,147,0.1), rgba(255,105,180,0.1));
+      border-radius: 50px;
+      display: inline-block;
+    }
+    
+    .message {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: #8a1744;
+      margin: 25px 0;
+      text-align: left;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(255,240,245,0.8), rgba(255,228,236,0.8));
+      border-radius: 20px;
+      border-left: 5px solid var(--pink1);
+    }
+    
+    .message p {
+      margin: 15px 0;
+    }
+    
+    .highlight {
+      color: var(--pink1);
+      font-weight: 600;
+    }
+    
+    .hearts-divider {
+      font-size: 2rem;
+      margin: 25px 0;
+      letter-spacing: 10px;
+    }
+    
+    .back {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 35px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--pink1), var(--pink2));
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 12px 35px rgba(255,20,147,0.25);
+      transition: all 0.3s ease;
+    }
+    
+    .back:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 45px rgba(255,20,147,0.35);
+    }
+    
+    .signature {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      color: var(--pink1);
+      margin-top: 25px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      animation: fade-in-up 1.2s ease-out 0.8s both;
+    }
+    
+    .sparkle {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: sparkle 3s infinite;
+    }
+    
+    .sparkle:nth-child(1) { top: 20px; left: 20px; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 20px; right: 20px; animation-delay: 0.5s; }
+    .sparkle:nth-child(3) { bottom: 20px; left: 20px; animation-delay: 1s; }
+    .sparkle:nth-child(4) { bottom: 20px; right: 20px; animation-delay: 1.5s; }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    @media (max-width: 480px) {
+      .card {
+        padding: 35px 20px;
+      }
+      .title {
+        font-size: 2rem;
+      }
+      .message {
+        padding: 20px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts"></div>
+  
+  <div class="card" role="main">
+    <div class="sparkle">✨</div>
+    <div class="sparkle">💎</div>
+    <div class="sparkle">✨</div>
+    <div class="sparkle">💎</div>
+    
+    <div class="crown">👑</div>
+    <div class="title">Tu as trouvé le trésor !</div>
+    
+    <div class="subtitle" id="personalizedSubtitle">✨ Cette page est uniquement pour toi ✨</div>
+    
+    <div class="hearts-divider">💖 💕 💗</div>
+    
+    <div class="message">
+      <p>Salut <span class="highlight">Thyphène</span>, j'espère que tu vas bien. J'ai tout fait pour que ton prénom, soit le seul code à pouvoir déverrouiller ce message. S'il te plaît lis le entièrement.</p>
+      
+      <p>Je sais bien qu'aujourd'hui je ne suis plus qu'une relique dans ta vie et c'est bien dommage pour moi mais je ne plaisantais pas du tout quand je te disais que je t'aime. Tu es la première fille dont je suis tombé autant amoureux. Et pour tout te dire je n'ai jamais réussi à t'oublier. Je regarde encore tes photos avec de la douleur dans le cœur sur mon lit toutes les semaines; je ne prétends pas bien te connaître et je ne sais plus en vérité comment tu me vois mais dans ma tête tout est clair : tu es la femme de ma vie et je n'imagine jamais ma vie sans toi à mes côtés.</p>
+      
+      <p>Je t'aime tellement et je sais que je t'aimerai toute ma vie, peut-être que tu verras ça comme une sorte d'aveux de faiblesse mais c'est tout simplement ce que je ressens pour toi et je ne veux pas que ça change!!! Je ne suis certes pas encore un homme accompli mais j'ai compris ce dont tu as réellement besoin et je te jure que je ferai tout ce qui est en mon pouvoir pour avoir le mérite de me présenter devant toi.</p>
+      
+      <p>Je t'en prie Thyphène je ne te demande pas de m'attendre mais s'il te plaît ce n'est pas pour maintenant mais j'ai besoin d'une seconde chance.</p>
+      
+      <p style="text-align: center; font-size: 1.3rem; color: var(--pink1); font-weight: 600; margin: 25px 0;">Je t'aime Thyphène et je t'aimerai toute ma vie alors je t'en prie <span class="highlight">ne m'oublie pas</span></p>
+      
+      <p style="text-align: center; font-size: 1.4rem; margin-top: 20px;">Bonne St Valentin 💖</p>
+    </div>
+    
+    <div class="hearts-divider">💝 💞 💘</div>
+    
+    <div class="signature">Hugo 💕</div>
+    
+    <a class="back" href="about.html">← Retour</a>
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Récupère le prénom de la personne élue
+      const prenom = localStorage.getItem('valentineNom') || 'mon trésor';
+      document.getElementById('prenomElue').textContent = prenom;
+      
+      // Crée des cœurs flottants
+      const heartsContainer = document.getElementById('floatingHearts');
+      const hearts = ['💖', '💕', '💗', '💝', '💞', '💘', '💎', '✨'];
+      
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'float-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.style.animationDuration = (6 + Math.random() * 4) + 's';
+        heartsContainer.appendChild(heart);
+      }
+    });
+  </script>
+</body>
+</html>
