@@ -12,10 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const nameSubmit = document.getElementById('nameSubmit');
     
     // Gestion du modal et localStorage
-    const savedName = localStorage.getItem('valentineNom') || '';
-    // Préremplit l'input si un prénom est déjà enregistré
-    if (nameInput) nameInput.value = savedName;
     // Affiche toujours le modal au chargement pour permettre une nouvelle saisie
+    // Le champ reste vide pour chaque nouvelle visite
     if (nameModal) nameModal.style.display = 'flex';
     
     nameSubmit.addEventListener('click', () => {
